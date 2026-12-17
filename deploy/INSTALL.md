@@ -88,7 +88,7 @@ cp ../group-erp/deploy/apps.json apps.json
 nano apps.json
 ```
 
-In the editor, change `YOUR-GITHUB-ACCOUNT` to your GitHub account. If the repository is private, put your token in the address like this: `https://YOUR-TOKEN@github.com/damyfrayo/tgsl-erp`. Save with **Ctrl+O, Enter**, exit with **Ctrl+X**.
+In the editor, check the last address is `https://github.com/damyfrayo/tgsl-erp`. If the repository is private, put your token in the address like this: `https://YOUR-TOKEN@github.com/damyfrayo/tgsl-erp`. Save with **Ctrl+O, Enter**, exit with **Ctrl+X**.
 
 Now build (this takes 15–40 minutes):
 
