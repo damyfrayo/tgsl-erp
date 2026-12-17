@@ -119,6 +119,8 @@ def create_company_and_employee_fields():
                     "partner_accounts_cb", "Output VAT on partner invoices, kept apart from the company's own VAT"),
             account("partner_cost_account", "Partner costs clearing account", "",
                     "partner_vat_account", "Takes the cost side of bills raised for partner jobs"),
+            account("partner_fee_income_account", "Partner fee income account", "",
+                    "partner_cost_account", "Income account for the group's fee on partner jobs (Partner Settlement)"),
         ],
         "Employee": [
             {"fieldname": "recharge_monthly_cost", "label": "Monthly cost for recharge",

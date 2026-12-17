@@ -1,0 +1,197 @@
+{
+ "doctype": "DocType",
+ "name": "Partner Settlement",
+ "module": "Group ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "field_order": [
+  "company",
+  "executing_entity",
+  "column_break_1",
+  "from_date",
+  "to_date",
+  "posting_date",
+  "figures_section",
+  "billed_amount",
+  "costs_amount",
+  "column_break_2",
+  "fee_basis",
+  "fee_percent",
+  "fee_amount",
+  "net_due_to_partner",
+  "journal_entry",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "executing_entity",
+   "fieldtype": "Link",
+   "label": "Partner",
+   "options": "Executing Entity",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "figures_section",
+   "fieldtype": "Section Break",
+   "label": "Figures for the period"
+  },
+  {
+   "fieldname": "billed_amount",
+   "fieldtype": "Currency",
+   "label": "Billed to clients (net of VAT)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "costs_amount",
+   "fieldtype": "Currency",
+   "label": "Costs paid for the partner's jobs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fee_basis",
+   "fieldtype": "Select",
+   "label": "Fee basis",
+   "options": "Percent of billings\nFixed amount",
+   "default": "Percent of billings"
+  },
+  {
+   "fieldname": "fee_percent",
+   "fieldtype": "Percent",
+   "label": "Fee (%)",
+   "depends_on": "eval:doc.fee_basis=='Percent of billings'"
+  },
+  {
+   "fieldname": "fee_amount",
+   "fieldtype": "Currency",
+   "label": "Group fee"
+  },
+  {
+   "fieldname": "net_due_to_partner",
+   "fieldtype": "Currency",
+   "label": "Net due to partner",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Billed \u2212 costs \u2212 group fee. Pay this with a Payment Entry or Journal Entry."
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Fee journal entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Partner Settlement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "states": [],
+ "links": [],
+ "modified": "2026-12-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "creation": "2026-12-17 00:00:00.000000",
+ "is_submittable": 1,
+ "autoname": "format:PSET-{YYYY}-{####}",
+ "naming_rule": "Expression",
+ "description": "Moves the group's fee from the partner clearing account to income and shows what is owed to the partner"
+}

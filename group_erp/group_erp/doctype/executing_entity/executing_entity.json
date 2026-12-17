@@ -13,6 +13,7 @@
   "active",
   "column_break_1",
   "managing_company",
+  "default_fee_percent",
   "tax_id",
   "registration_number",
   "contact_section",
@@ -74,6 +75,12 @@
    "reqd": 1,
    "in_list_view": 1,
    "description": "The group company that runs this partner's jobs and records them"
+  },
+  {
+   "fieldname": "default_fee_percent",
+   "fieldtype": "Percent",
+   "label": "Group fee (% of billings)",
+   "description": "Default for Partner Settlements; can be changed on each settlement"
   },
   {
    "fieldname": "tax_id",

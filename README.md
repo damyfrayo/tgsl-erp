@@ -18,27 +18,31 @@ Custom app for ERPNext v16 used by the group's companies (TekSphere Global Servi
 | Partner Statement report | Everything recorded for one partner in one company, by account, with opening and closing balances. |
 | **Partner accounts** | Partner sales invoices post to the company's *Partner receivable*, *Partner billings clearing* and *VAT collected for partners* accounts; partner bills post to *Partner costs clearing*. Set these once per company (Company → Partner accounts). Partner documents are blocked until they are set. |
 | **Staff Recharge Run** | Monthly, per employing company. *Get lines to recharge* collects: timesheet hours on other companies' projects (hours × hourly cost), Staff Allocation splits (monthly cost × share), and expense claims on other companies' projects (at cost). Adds your markup to staff time. On submit it creates and submits one inter-company invoice per receiving company and drafts the matching bill there. Each timesheet row and expense claim is recharged only once. |
+| **Partner Settlement** | Per partner and period: billed (net of VAT), costs, the group's fee (% from the partner record, or fixed) and the net due to the partner. On submit, a journal moves the fee from *Partner billings clearing* to *Partner fee income*. |
+| **Real Estate** | *Property* → *Property Unit* → *Lease*. Submitting a lease marks the unit Let. Every day the system drafts rent and service charge invoices that are due (monthly, quarterly, half-yearly or yearly, tagged Business Line "Real Estate") and expires ended leases, freeing the unit. Leases can be terminated early. |
+| Reports | **Staff Utilization** (hours, billable %, time for other companies and partner jobs, chart), **Inter-company Balances** (owed to / owed by each sister company, with a difference column to reconcile), **Group Project Profitability** (revenue, recharged staff cost, other costs, margin; filter by company, partner, business line), **Space Occupancy** (shared office spaces and real estate units). |
 
 ## Set up after install (in ERPNext)
 
 1. Add the four companies (Setup → Company), with abbreviations.
 2. In each company's chart of accounts, add: *Partner Billings Clearing* (liability), *VAT Collected for Partners* (liability), *Receivable – Partner Jobs* (receivable), *Partner Fee Income* (income).
 3. Create each partner under **Executing Entity**, with its managing company and authorization letter.
-4. Fill the **Partner accounts** section on each Company with the accounts from step 2.
+4. Fill the **Partner accounts** section on each Company with the accounts from step 2 (plus *Partner fee income account*), and set each partner's *Group fee (%)*.
 5. For the staff recharge: create a non-stock service Item "Staff Services Recharge"; for each company create an internal Customer and internal Supplier representing it (tick *Is Internal Customer/Supplier*, set *Represents Company*, allow the other companies); set *Monthly cost for recharge* on each employee who works across companies (or an Activity Cost per employee).
 6. Set **Group Sales Invoice** (and the other Group formats) as the default print format: Print Format → open it → *Set as default*.
-7. On a project run for a partner, fill **Executing Entity (partner)**.
+7. For Real Estate at Clustral: create non-stock service Items "Rent" and "Service Charge", then Properties, Units and Leases.
+8. On a project run for a partner, fill **Executing Entity (partner)**.
 
 ## Roadmap
 
 - [x] Phase 1–3 foundations: Executing Entity, Business Line, Office Space, Staff Allocation, partner print formats and numbering, Partner Statement
 - [x] Staff Recharge Run (monthly cross-company recharge from timesheets, allocations and expense claims)
 - [x] Partner clearing: route partner invoice income, VAT and costs to the partner accounts automatically
-- [ ] Partner fee: move the group's share from clearing to income (journal template)
-- [ ] Reports: staff utilization, inter-company balances, project profitability with recharges, occupancy
-- [ ] Real Estate module (properties, units, leases, rent and service charges)
+- [x] Partner Settlement: move the group's fee from clearing to income, show net due to partner
+- [x] Reports: staff utilization, inter-company balances, project profitability with recharges, space occupancy
+- [x] Real Estate module (properties, units, leases, automatic rent and service charge invoices)
 - [ ] Custom role-based user interface (Frappe UI) and staff phone app
 
 ## Status
 
-Version 0.2.0. Written for ERPNext / Frappe / Frappe HR **version 16**. Not yet run on a live server: install on the **test** server first and report anything that fails.
+Version 0.3.0. Written for ERPNext / Frappe / Frappe HR **version 16**. Not yet run on a live server: install on the **test** server first and report anything that fails.

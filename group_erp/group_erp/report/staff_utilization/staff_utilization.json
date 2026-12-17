@@ -1,0 +1,30 @@
+{
+ "doctype": "Report",
+ "name": "Staff Utilization",
+ "report_name": "Staff Utilization",
+ "ref_doctype": "Timesheet",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "module": "Group ERP",
+ "disabled": 0,
+ "add_total_row": 1,
+ "prepared_report": 0,
+ "roles": [
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "Projects Manager"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "modified": "2026-12-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "creation": "2026-12-17 00:00:00.000000"
+}
