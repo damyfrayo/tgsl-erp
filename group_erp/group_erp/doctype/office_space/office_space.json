@@ -16,6 +16,7 @@
   "floor",
   "capacity",
   "monthly_rate",
+  "hourly_rate",
   "occupancy_section",
   "status",
   "customer",
@@ -73,7 +74,15 @@
   {
    "fieldname": "monthly_rate",
    "fieldtype": "Currency",
-   "label": "Monthly rate"
+   "label": "Monthly rate",
+   "depends_on": "eval:doc.space_type!='Meeting Room'"
+  },
+  {
+   "fieldname": "hourly_rate",
+   "fieldtype": "Currency",
+   "label": "Hourly rate",
+   "depends_on": "eval:doc.space_type=='Meeting Room'",
+   "description": "Charged for meeting room hours beyond a member's included hours"
   },
   {
    "fieldname": "occupancy_section",

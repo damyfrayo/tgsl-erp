@@ -1,0 +1,177 @@
+{
+ "doctype": "DocType",
+ "name": "Membership Plan",
+ "module": "Group ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "field_order": [
+  "plan_name",
+  "company",
+  "plan_type",
+  "active",
+  "column_break_1",
+  "item",
+  "price",
+  "billing_frequency",
+  "inclusions_section",
+  "included_meeting_hours",
+  "column_break_2",
+  "wifi_included",
+  "wifi_devices",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "plan_type",
+   "fieldtype": "Select",
+   "label": "Plan type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Hot Desk\nDedicated Desk\nPrivate Office\nVirtual Office\nDay Pass\nMeeting Room Only"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Billing item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Non-stock service item used on invoices"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price per billing period",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "billing_frequency",
+   "fieldtype": "Select",
+   "label": "Bill every",
+   "options": "Month\nQuarter\nHalf-year\nYear",
+   "default": "Month",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inclusions_section",
+   "fieldtype": "Section Break",
+   "label": "Included"
+  },
+  {
+   "fieldname": "included_meeting_hours",
+   "fieldtype": "Float",
+   "label": "Meeting room hours per billing period"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wifi_included",
+   "fieldtype": "Check",
+   "label": "Wi-Fi included",
+   "default": "1"
+  },
+  {
+   "fieldname": "wifi_devices",
+   "fieldtype": "Int",
+   "label": "Wi-Fi devices allowed",
+   "default": "2",
+   "depends_on": "wifi_included"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What the plan includes"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "states": [],
+ "links": [],
+ "modified": "2026-12-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "creation": "2026-12-17 00:00:00.000000",
+ "autoname": "field:plan_name",
+ "naming_rule": "By fieldname"
+}

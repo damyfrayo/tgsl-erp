@@ -39,5 +39,5 @@ for _dt in ("Sales Invoice", "Purchase Invoice"):
     doc_events[_dt]["before_validate"] = "group_erp.partners.apply_partner_accounts"
 
 scheduler_events = {
-    "daily": ["group_erp.real_estate.daily"],
+    "daily": ["group_erp.real_estate.daily", "group_erp.coworking.daily"],
 }
