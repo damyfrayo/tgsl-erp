@@ -69,7 +69,7 @@ docker buildx version
 sudo mkdir -p /opt/erp && sudo chown $USER:$USER /opt/erp
 cd /opt/erp
 git clone https://github.com/frappe/frappe_docker
-git clone https://github.com/YOUR-GITHUB-ACCOUNT/group-erp
+git clone https://github.com/damyfrayo/tgsl-erp group-erp
 ```
 
 If the `group-erp` repository is private, Git asks for a username and password: use your GitHub username and your access token as the password.
@@ -88,7 +88,7 @@ cp ../group-erp/deploy/apps.json apps.json
 nano apps.json
 ```
 
-In the editor, change `YOUR-GITHUB-ACCOUNT` to your GitHub account. If the repository is private, put your token in the address like this: `https://YOUR-TOKEN@github.com/YOUR-GITHUB-ACCOUNT/group-erp`. Save with **Ctrl+O, Enter**, exit with **Ctrl+X**.
+In the editor, change `YOUR-GITHUB-ACCOUNT` to your GitHub account. If the repository is private, put your token in the address like this: `https://YOUR-TOKEN@github.com/damyfrayo/tgsl-erp`. Save with **Ctrl+O, Enter**, exit with **Ctrl+X**.
 
 Now build (this takes 15–40 minutes):
 
