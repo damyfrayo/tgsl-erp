@@ -1,0 +1,57 @@
+{
+ "doctype": "DocType",
+ "name": "Staff Recharge Invoice",
+ "module": "Group ERP",
+ "custom": 0,
+ "engine": "InnoDB",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "field_order": [
+  "receiving_company",
+  "sales_invoice",
+  "purchase_invoice",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "receiving_company",
+   "fieldtype": "Link",
+   "label": "Receiving company",
+   "options": "Company",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice (draft)",
+   "options": "Purchase Invoice",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "in_list_view": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "states": [],
+ "links": [],
+ "modified": "2026-12-17 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "creation": "2026-12-17 00:00:00.000000",
+ "istable": 1
+}

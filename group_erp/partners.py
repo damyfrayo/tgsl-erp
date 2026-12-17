@@ -81,3 +81,53 @@ def validate_executing_entity(doc, method=None):
                 frappe.bold(entity_name), frappe.bold(entity.managing_company)
             )
         )
+
+
+# --------------------------------------------------------------- partner accounts
+COMPANY_ACCOUNT_FIELDS = {
+    "receivable": "partner_receivable_account",
+    "income": "partner_clearing_account",
+    "vat": "partner_vat_account",
+    "cost": "partner_cost_account",
+}
+
+
+def apply_partner_accounts(doc, method=None):
+    """Post partner invoices to the partner accounts, never to the group's own revenue.
+
+    Runs before ERPNext validates the invoice, so its own account checks still apply.
+    """
+    fill_from_project(doc)
+    if not doc.get("executing_entity") or not doc.get("company"):
+        return
+
+    accounts = frappe.db.get_value(
+        "Company", doc.company, list(COMPANY_ACCOUNT_FIELDS.values()), as_dict=True
+    ) or {}
+
+    def need(key, label):
+        value = accounts.get(COMPANY_ACCOUNT_FIELDS[key])
+        if not value:
+            frappe.throw(
+                _("Set '{0}' on Company {1} (Partner accounts section) before issuing partner documents.").format(
+                    label, frappe.bold(doc.company)
+                )
+            )
+        return value
+
+    if doc.doctype == "Sales Invoice":
+        doc.debit_to = need("receivable", "Partner receivable account")
+        income = need("income", "Partner billings clearing account")
+        for item in doc.items:
+            item.income_account = income
+        vat = accounts.get(COMPANY_ACCOUNT_FIELDS["vat"])
+        if vat:
+            for tax in doc.get("taxes") or []:
+                tax.account_head = vat
+        elif doc.get("taxes"):
+            need("vat", "VAT collected for partners account")
+
+    elif doc.doctype == "Purchase Invoice":
+        cost = need("cost", "Partner costs clearing account")
+        for item in doc.items:
+            item.expense_account = cost

@@ -33,3 +33,7 @@ doc_events = {
     }
     for dt in _partner_docs
 }
+
+# Partner invoices post to the partner accounts (set on each Company)
+for _dt in ("Sales Invoice", "Purchase Invoice"):
+    doc_events[_dt]["before_validate"] = "group_erp.partners.apply_partner_accounts"
